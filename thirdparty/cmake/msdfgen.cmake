@@ -18,6 +18,7 @@ set(SOURCES
 	"${SOURCE_PREFIX}/core/edge-segments.cpp"
 	"${SOURCE_PREFIX}/core/rasterization.cpp"
 	"${SOURCE_PREFIX}/core/DistanceMapping.cpp"
+	"${SOURCE_PREFIX}/core/convergent-curve-ordering.cpp"
 	"${SOURCE_PREFIX}/ext/import-font.cpp"
 )
 
