@@ -29,11 +29,11 @@ void Label::layout() {
 	float font_size_val = font_size.evaluate(this);
 	glyph_layout->setFontSize(font_size_val);
 
-	// TODO rethink how maxWidth vs width is used
+	// Max width does nothing if wrapping is on
 	if (wrap) {
 		glyph_layout->setWidth(getWidth());
-	}
-	if (max_width && glyph_layout->getWidth() > max_width.evaluate(this)) {
+	} else if (max_width &&
+			   glyph_layout->getWidth() > max_width.evaluate(this)) {
 		font_size_val = glyph_layout->getFontSize() * max_width.evaluate(this) /
 						glyph_layout->getWidth();
 		glyph_layout->setFontSize(font_size_val);
