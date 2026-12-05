@@ -6,6 +6,7 @@
 #include "growl/core/api/system_api.h"
 #include "growl/core/error.h"
 #ifdef GROWL_IMGUI
+#include "growl/imgui/imgui.h"
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #endif
@@ -109,7 +110,7 @@ void SDL3Window::newImguiFrame() {
 
 void SDL3Window::populateDebugMenu() {
 	int w, h;
-	getSize(&w, &h);
+	imGuiGameWindowSize(&w, &h);
 	ImGui::Text("%d x %d", w, h);
 	ImGui::SeparatorText("Insets");
 	ImGui::SliderFloat("Top", &insets.top, 0, h);
