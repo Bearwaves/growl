@@ -70,6 +70,9 @@ public:
 	void setColor(Color color) {
 		this->color = color;
 	}
+	Color getColor() {
+		return color;
+	}
 
 	virtual bool onEvent(const InputEvent& event) override;
 	virtual bool onPostEvent(const InputEvent& event, bool children_handled);
@@ -159,7 +162,7 @@ private:
 	DebugRendering debug_rendering = DebugRendering::OFF;
 	bool debug_mouseover = false;
 	int depth = 0;
-	std::optional<Color> color;
+	Color color = 0xFFFFFF;
 	std::function<bool(float x, float y)> click_listener;
 	bool click_listener_down = false;
 	float click_listener_down_world_x = 0;

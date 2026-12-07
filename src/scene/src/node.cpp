@@ -193,9 +193,7 @@ void Node::draw(Batch& batch, float parent_alpha) {
 		populateDebugUI(batch);
 	}
 	Color c = batch.getColor();
-	if (color) {
-		batch.setColor(*color);
-	}
+	batch.setColor(color);
 	onDraw(batch, parent_alpha, world_transform);
 #ifdef GROWL_IMGUI
 	if (debug_rendering == DebugRendering::ON ||
