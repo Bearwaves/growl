@@ -36,7 +36,7 @@ public:
 		// iOS Simulator requires 256B alignment
 		*offset += 256 * (length / 256 + 1);
 #else
-		*offset += length;
+		*offset += 16 * (length / 16 + 1);
 #endif
 	}
 
