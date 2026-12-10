@@ -123,11 +123,30 @@ void MetalBatch::setColor(float r, float g, float b, float a) {
 void MetalBatch::setScissor(
 	float x, float y, float w, float h, glm::mat4x4 transform) {
 	auto world_coordinates = transform * glm::vec4{x, y, 0, 1};
+	float tw = getTargetWidth();
+	float th = getTargetHeight();
+	// If scissor rect is off screen, don't draw at all
+	if (world_coordinates.x >= tw || world_coordinates.y >= th ||
+		world_coordinates.x + w < 0 || world_coordinates.y + h < 0) {
+		[encoder setScissorRect:MTLScissorRect{
+									0,
+									0,
+									0,
+									0,
+								}];
+
+		return;
+	}
+	// Metal strict validation means scissor rect has to be on screen
+	NSUInteger rx = std::max(world_coordinates.x, 0.f);
+	NSUInteger ry = std::max(world_coordinates.y, 0.f);
+	NSUInteger rw = rx + w > tw ? tw - rx : w;
+	NSUInteger rh = ry + h > th ? th - ry : h;
 	[encoder setScissorRect:MTLScissorRect{
-								static_cast<NSUInteger>(world_coordinates.x),
-								static_cast<NSUInteger>(world_coordinates.y),
-								static_cast<NSUInteger>(w),
-								static_cast<NSUInteger>(h),
+								rx,
+								ry,
+								rw,
+								rh,
 							}];
 }
 
