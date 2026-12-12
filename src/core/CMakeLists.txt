@@ -58,5 +58,5 @@ if (GROWL_IMGUI)
 		"src/graphics/shader.cpp"
 	)
 	target_link_libraries(growl-core PRIVATE growl-imgui)
-	target_compile_definitions(growl-core PRIVATE "GROWL_IMGUI")
+	target_compile_definitions(growl-core PUBLIC "GROWL_IMGUI")
 endif()

@@ -138,6 +138,10 @@ protected:
 	}
 	void reorderZ();
 
+#ifdef GROWL_IMGUI
+	virtual void renderDebug(Batch& batch, glm::mat4x4 transform);
+#endif
+
 private:
 	API* api;
 	std::unique_ptr<Script> script;

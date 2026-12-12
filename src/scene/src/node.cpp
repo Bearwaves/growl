@@ -200,7 +200,7 @@ void Node::draw(Batch& batch, float parent_alpha) {
 		(debug_rendering == DebugRendering::MOUSEOVER && debug_mouseover)) {
 		batch.setColor(
 			debug_rendering_colors[depth % DEBUG_RENDERING_COLORS_COUNT]);
-		batch.drawRect(0, 0, getWidth(), getHeight(), world_transform, 5.f);
+		renderDebug(batch, world_transform);
 	}
 #endif
 	batch.setColor(c);
@@ -531,4 +531,10 @@ bool Node::processClick(float x, float y, PointerEventType type) {
 		click_listener_down = false;
 	}
 	return handled;
+}
+
+void Node::renderDebug(Batch& batch, glm::mat4x4 transform) {
+#ifdef GROWL_IMGUI
+	batch.drawRect(0, 0, getWidth(), getHeight(), transform, 5.f);
+#endif
 }
