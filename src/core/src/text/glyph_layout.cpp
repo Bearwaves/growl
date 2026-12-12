@@ -56,7 +56,6 @@ void GlyphLayout::layout() noexcept {
 	bool rtl =
 		hb_buffer_get_direction(hb_data->buffer_paragraph) == HB_DIRECTION_RTL;
 
-	overflowed = false;
 	int remaining_index = 0;
 	int break_index = 0;
 	int w = 0;
@@ -83,7 +82,6 @@ void GlyphLayout::layout() noexcept {
 		w += (pos_paragraph[j].x_advance >> 6);
 		if (requested_width && w > requested_width) {
 			if (remaining_index > break_index) {
-				overflowed = true;
 				continue;
 			}
 			lines.push_back(
@@ -229,6 +227,7 @@ void GlyphLayout::layout() noexcept {
 	descender = face->size->metrics.descender >> 6;
 	line_height =
 		(face->size->metrics.ascender - face->size->metrics.descender) >> 6;
+	num_lines = line + 1;
 }
 
 void GlyphLayout::setText(std::string text) {

@@ -70,10 +70,6 @@ public:
 		return layout_info;
 	}
 
-	const bool isOverflowed() const {
-		return overflowed;
-	}
-
 	const int getFontSize() const {
 		return size;
 	}
@@ -88,6 +84,10 @@ public:
 
 	int getGraphemeCount() {
 		return graphemes.size();
+	}
+
+	const int getLineCount() const {
+		return num_lines;
 	}
 
 	const std::vector<GraphemeInfo>& getGraphemes() const {
@@ -105,7 +105,7 @@ private:
 	int origin_offset;
 	int descender;
 	int line_height;
-	bool overflowed;
+	int num_lines;
 	FontFace& font_face;
 	std::unique_ptr<HBData> hb_data;
 	std::vector<LayoutInfo> layout_info;
