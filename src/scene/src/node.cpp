@@ -193,7 +193,9 @@ void Node::draw(Batch& batch, float parent_alpha) {
 		populateDebugUI(batch);
 	}
 	Color c = batch.getColor();
-	batch.setColor(color);
+	if (color) {
+		batch.setColor(*color);
+	}
 	onDraw(batch, parent_alpha, world_transform);
 #ifdef GROWL_IMGUI
 	if (debug_rendering == DebugRendering::ON ||
@@ -210,6 +212,10 @@ void Node::onDraw(Batch& batch, float parent_alpha, glm::mat4x4 transform) {
 	for (auto child : children_z_order) {
 		child->draw(batch, parent_alpha);
 	}
+}
+
+Color Node::getColor() {
+	return color ? *color : Color{1.f, 1.f, 1.f};
 }
 
 void Node::setClickListener(std::function<bool(float, float)> listener) {
