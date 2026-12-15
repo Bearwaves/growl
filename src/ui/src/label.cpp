@@ -14,13 +14,14 @@ Label::Label(
 	, glyph_layout{std::make_unique<GlyphLayout>(font, std::move(text), 0, 0)}
 	, font_size{font_size}
 	, wrap{wrap}
-	, max_width{max_width} {}
+	, max_width{max_width}
+	, y_offset{0} {}
 
 void Label::onDraw(Batch& batch, float parent_alpha, glm::mat4x4 transform) {
 	Widget::onDraw(batch, parent_alpha, transform);
 	Color c = batch.getColor();
 	batch.setColor(c.multiplyAlpha(parent_alpha));
-	batch.draw(*glyph_layout, font_tex, 0, 0, transform);
+	batch.draw(*glyph_layout, font_tex, 0, y_offset, transform);
 	batch.setColor(c);
 }
 
@@ -49,11 +50,18 @@ void Label::layout() {
 		should_invalidate = true;
 	}
 
-	// TODO should expose line height
-	float height = glyph_layout->getHeight();
+	float height =
+		wrap ? glyph_layout->getLineHeight() * glyph_layout->getLineCount()
+			 : glyph_layout->getHeight();
 	if (height != pref_height) {
 		pref_height = height;
 		should_invalidate = true;
+	}
+
+	y_offset = 0;
+	if (wrap) {
+		y_offset =
+			glyph_layout->getAscender() - glyph_layout->getOriginOffset();
 	}
 
 	if (should_invalidate) {
@@ -68,3 +76,24 @@ void Label::setText(std::string text) {
 	glyph_layout->setText(text);
 	invalidateHierarchy();
 }
+
+#ifdef GROWL_IMGUI
+void Label::renderDebug(Batch& batch, glm::mat4x4 transform) {
+	Widget::renderDebug(batch, transform);
+	if (!wrap) {
+		return;
+	}
+	Color c = batch.getColor();
+	batch.setColor(c.multiplyAlpha(0.5f));
+
+	for (int i = 0; i < glyph_layout->getLineCount(); i++) {
+		batch.drawRect(
+			0,
+			y_offset + glyph_layout->getLineHeight() * i +
+				glyph_layout->getOriginOffset(),
+			getWidth(), 5, transform);
+	}
+
+	batch.setColor(c);
+}
+#endif

@@ -40,6 +40,11 @@ private:
 	float pref_width;
 	float pref_height;
 	float last_font_size;
+	float y_offset;
+
+#ifdef GROWL_IMGUI
+	void renderDebug(Batch& batch, glm::mat4x4 transform) override;
+#endif
 };
 
 } // namespace Growl
