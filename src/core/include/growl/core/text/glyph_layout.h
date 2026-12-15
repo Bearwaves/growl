@@ -78,6 +78,10 @@ public:
 		return descender;
 	}
 
+	const int getAscender() const {
+		return ascender;
+	}
+
 	const int getLineHeight() const {
 		return line_height;
 	}
@@ -104,6 +108,7 @@ private:
 	int height;
 	int origin_offset;
 	int descender;
+	int ascender;
 	int line_height;
 	int num_lines;
 	FontFace& font_face;

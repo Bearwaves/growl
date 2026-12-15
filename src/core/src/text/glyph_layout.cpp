@@ -225,9 +225,10 @@ void GlyphLayout::layout() noexcept {
 	origin_offset = bearing_up;
 	layout_info = std::move(new_layout);
 	descender = face->size->metrics.descender >> 6;
+	ascender = face->size->metrics.ascender >> 6;
 	line_height =
 		(face->size->metrics.ascender - face->size->metrics.descender) >> 6;
-	num_lines = line + 1;
+	num_lines = lines.size();
 }
 
 void GlyphLayout::setText(std::string text) {
