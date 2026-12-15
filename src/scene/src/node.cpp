@@ -539,8 +539,8 @@ bool Node::processClick(float x, float y, PointerEventType type) {
 	return handled;
 }
 
-void Node::renderDebug(Batch& batch, glm::mat4x4 transform) {
 #ifdef GROWL_IMGUI
+void Node::renderDebug(Batch& batch, glm::mat4x4 transform) {
 	batch.drawRect(0, 0, getWidth(), getHeight(), transform, 5.f);
-#endif
 }
+#endif
