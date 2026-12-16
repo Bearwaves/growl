@@ -1,6 +1,8 @@
 #pragma once
 
 #include "growl/core/error.h"
+#include <atomic>
+#include <functional>
 #include <future>
 #include <memory>
 

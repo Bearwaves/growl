@@ -4,7 +4,7 @@
 using Growl::SDL3SystemAPI;
 
 std::string SDL3SystemAPI::getPlatformOSVersion() {
-	return std::to_string(__EMSCRIPTEN_major__) + "." +
-		   std::to_string(__EMSCRIPTEN_minor__) + "." +
-		   std::to_string(__EMSCRIPTEN_tiny__);
+	return std::to_string(__EMSCRIPTEN_MAJOR__) + "." +
+		   std::to_string(__EMSCRIPTEN_MINOR__) + "." +
+		   std::to_string(__EMSCRIPTEN_TINY__);
 }
