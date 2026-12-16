@@ -124,12 +124,12 @@ in vec2 position;
 in vec2 texCoord;
 in vec2 dimensions;
 in vec4 color;
-in int idx;
+in uint idx;
 
 out vec2 TexCoord;
 out vec2 Dimensions;
 out vec4 Color;
-flat out int Idx;
+flat out uint Idx;
 
 layout (std140) uniform VertexBlock {
 	mat4 projection;
