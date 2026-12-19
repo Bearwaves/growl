@@ -388,6 +388,7 @@ bool Node::onMouseEventRaw(const InputMouseEvent& event) {
 	}
 	if (click_listener &&
 		processClick(event.mouseX, event.mouseY, event.type)) {
+		cancelEvent();
 		return true;
 	}
 	return InputProcessor::onMouseEvent(event);
